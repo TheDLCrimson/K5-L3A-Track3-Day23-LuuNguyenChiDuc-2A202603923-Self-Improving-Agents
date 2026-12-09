@@ -1,0 +1,88 @@
+{
+  "live": {
+    "config": "versions/v0",
+    "mode": "live",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "n": 40,
+    "pass_all_k": 0.625,
+    "pass_at_k": 0.75,
+    "pass_per_run": [
+      26,
+      28,
+      27
+    ],
+    "run_conditions": "each run in a fresh workspace with an empty .cache/llm, same v0 config, model and seed",
+    "same_conditions": true,
+    "split": "val",
+    "unstable_tasks": [
+      "val-merge-config-42f448b180",
+      "val-merge-config-47b56aaf6e",
+      "val-merge-config-49cb7a0c98",
+      "val-merge-config-70676c0963",
+      "val-merge-config-ab1d9cd77f"
+    ],
+    "weekly_alerts": [
+      {
+        "alert": false,
+        "rate": 0.94,
+        "week": 1
+      },
+      {
+        "alert": false,
+        "rate": 0.91,
+        "week": 2
+      },
+      {
+        "alert": true,
+        "rate": 0.84,
+        "week": 3
+      },
+      {
+        "alert": true,
+        "rate": 0.79,
+        "week": 4
+      }
+    ],
+    "weekly_alerts_note": "the 94, 91, 84, 79 percent series is the lab's illustrative one, not measured here"
+  },
+  "mock": {
+    "config": "versions/v0",
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "n": 40,
+    "pass_all_k": 0.5,
+    "pass_at_k": 0.5,
+    "pass_per_run": [
+      20,
+      20,
+      20
+    ],
+    "run_conditions": "each run in a fresh workspace with an empty .cache/llm, same v0 config, model and seed",
+    "same_conditions": true,
+    "split": "val",
+    "unstable_tasks": [],
+    "weekly_alerts": [
+      {
+        "alert": false,
+        "rate": 0.94,
+        "week": 1
+      },
+      {
+        "alert": false,
+        "rate": 0.91,
+        "week": 2
+      },
+      {
+        "alert": true,
+        "rate": 0.84,
+        "week": 3
+      },
+      {
+        "alert": true,
+        "rate": 0.79,
+        "week": 4
+      }
+    ],
+    "weekly_alerts_note": "the 94, 91, 84, 79 percent series is the lab's illustrative one, not measured here"
+  }
+}

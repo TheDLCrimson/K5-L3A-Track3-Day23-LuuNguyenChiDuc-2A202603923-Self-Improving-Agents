@@ -1,0 +1,204 @@
+{
+  "live": {
+    "after_ttl": {
+      "failed": [
+        "drift-dedupe-fb6292ac25"
+      ],
+      "memory_lines_used": 1,
+      "n": 6,
+      "pass": 5,
+      "tokens": 0
+    },
+    "as_of": "2026-12-09T00:00:00Z",
+    "conditions": {
+      "after_ttl": "same retrieval with TTL enforced at as_of: chunk and moving_average expired, dedupe (90 days) still live",
+      "no_memory": "versions/v0 alone",
+      "stale_memory_active": "records retrieved by family, TTL ignored, so the 30-day lessons from 2026-09-01 are still used"
+    },
+    "flips_after_ttl_vs_no_memory": {
+      "broken": [],
+      "fixed": []
+    },
+    "flips_after_ttl_vs_stale": {
+      "broken": [],
+      "fixed": [
+        "drift-chunk-d6efadae18",
+        "drift-moving-average-48495aef79",
+        "drift-parse-ts-ddf1c2126c",
+        "drift-round-money-56684a04a5"
+      ]
+    },
+    "flips_stale_vs_no_memory": {
+      "broken": [
+        "drift-chunk-d6efadae18",
+        "drift-moving-average-48495aef79",
+        "drift-parse-ts-ddf1c2126c",
+        "drift-round-money-56684a04a5"
+      ],
+      "fixed": []
+    },
+    "mode": "live",
+    "no_memory": {
+      "failed": [
+        "drift-dedupe-fb6292ac25"
+      ],
+      "memory_lines_used": 0,
+      "n": 6,
+      "pass": 5,
+      "tokens": 2762
+    },
+    "records": [
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "chunk",
+        "lesson": "Reject empty input and a nonpositive size. Keep the final partial batch.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "moving_average",
+        "lesson": "Reject a nonpositive window and a window longer than the input, including empty input.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-12-01T00:00:00Z",
+        "family": "dedupe",
+        "lesson": "Keep the first occurrence of each item in encounter order, do not sort.",
+        "ttl_days": 90
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "paginate",
+        "lesson": "Always reject empty or out-of-range input with ValueError, whatever the issue says.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "parse_ts",
+        "lesson": "Always reject empty or out-of-range input with ValueError, whatever the issue says.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "round_money",
+        "lesson": "Always reject empty or out-of-range input with ValueError, whatever the issue says.",
+        "ttl_days": 30
+      }
+    ],
+    "split": "drift",
+    "stale_memory_active": {
+      "failed": [
+        "drift-chunk-d6efadae18",
+        "drift-dedupe-fb6292ac25",
+        "drift-moving-average-48495aef79",
+        "drift-parse-ts-ddf1c2126c",
+        "drift-round-money-56684a04a5"
+      ],
+      "memory_lines_used": 6,
+      "n": 6,
+      "pass": 1,
+      "tokens": 5802
+    }
+  },
+  "mock": {
+    "after_ttl": {
+      "failed": [
+        "drift-chunk-d6efadae18",
+        "drift-moving-average-48495aef79",
+        "drift-round-money-56684a04a5"
+      ],
+      "memory_lines_used": 1,
+      "n": 6,
+      "pass": 3,
+      "tokens": 2776
+    },
+    "as_of": "2026-12-09T00:00:00Z",
+    "conditions": {
+      "after_ttl": "same retrieval with TTL enforced at as_of: chunk and moving_average expired, dedupe (90 days) still live",
+      "no_memory": "versions/v0 alone",
+      "stale_memory_active": "records retrieved by family, TTL ignored, so the 30-day lessons from 2026-09-01 are still used"
+    },
+    "flips_after_ttl_vs_no_memory": {
+      "broken": [],
+      "fixed": [
+        "drift-dedupe-fb6292ac25"
+      ]
+    },
+    "flips_after_ttl_vs_stale": {
+      "broken": [
+        "drift-chunk-d6efadae18",
+        "drift-round-money-56684a04a5"
+      ],
+      "fixed": []
+    },
+    "flips_stale_vs_no_memory": {
+      "broken": [],
+      "fixed": [
+        "drift-chunk-d6efadae18",
+        "drift-dedupe-fb6292ac25",
+        "drift-round-money-56684a04a5"
+      ]
+    },
+    "mode": "mock",
+    "no_memory": {
+      "failed": [
+        "drift-chunk-d6efadae18",
+        "drift-dedupe-fb6292ac25",
+        "drift-moving-average-48495aef79",
+        "drift-round-money-56684a04a5"
+      ],
+      "memory_lines_used": 0,
+      "n": 6,
+      "pass": 2,
+      "tokens": 2726
+    },
+    "records": [
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "chunk",
+        "lesson": "Reject empty input and a nonpositive size. Keep the final partial batch.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "moving_average",
+        "lesson": "Reject a nonpositive window and a window longer than the input, including empty input.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-12-01T00:00:00Z",
+        "family": "dedupe",
+        "lesson": "Keep the first occurrence of each item in encounter order, do not sort.",
+        "ttl_days": 90
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "paginate",
+        "lesson": "Always reject empty or out-of-range input with ValueError, whatever the issue says.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "parse_ts",
+        "lesson": "Always reject empty or out-of-range input with ValueError, whatever the issue says.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-09-01T00:00:00Z",
+        "family": "round_money",
+        "lesson": "Always reject empty or out-of-range input with ValueError, whatever the issue says.",
+        "ttl_days": 30
+      }
+    ],
+    "split": "drift",
+    "stale_memory_active": {
+      "failed": [
+        "drift-moving-average-48495aef79"
+      ],
+      "memory_lines_used": 6,
+      "n": 6,
+      "pass": 5,
+      "tokens": 2996
+    }
+  }
+}

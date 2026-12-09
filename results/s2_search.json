@@ -1,0 +1,152 @@
+{
+  "baseline_v0": {
+    "val": {
+      "n": 40,
+      "pass": 20
+    },
+    "val_b": {
+      "n": 20,
+      "pass": 7
+    }
+  },
+  "candidates": [
+    {
+      "change_type": "edit_prompt",
+      "guard_codes": [],
+      "guard_ok": true,
+      "index": 1,
+      "name": "s2_k1_prompt_all",
+      "target_file": "system_prompt.md",
+      "val": {
+        "b": 11,
+        "c": 5,
+        "n": 40,
+        "pass": 26,
+        "token_change_pct": 12.44
+      },
+      "val_b": {
+        "b": 9,
+        "c": 1,
+        "n": 20,
+        "pass": 15,
+        "token_change_pct": 12.58
+      }
+    },
+    {
+      "change_type": "add_skill",
+      "guard_codes": [],
+      "guard_ok": true,
+      "index": 2,
+      "name": "s2_k2_skill_all",
+      "target_file": "skills/clauses.md",
+      "val": {
+        "b": 13,
+        "c": 6,
+        "n": 40,
+        "pass": 27,
+        "token_change_pct": 12.37
+      },
+      "val_b": {
+        "b": 9,
+        "c": 1,
+        "n": 20,
+        "pass": 15,
+        "token_change_pct": 12.73
+      }
+    },
+    {
+      "change_type": "edit_prompt",
+      "guard_codes": [],
+      "guard_ok": true,
+      "index": 3,
+      "name": "s2_k3_prompt_chunk_ma",
+      "target_file": "system_prompt.md",
+      "val": {
+        "b": 9,
+        "c": 0,
+        "n": 40,
+        "pass": 29,
+        "token_change_pct": 10.42
+      },
+      "val_b": {
+        "b": 6,
+        "c": 3,
+        "n": 20,
+        "pass": 10,
+        "token_change_pct": 10.58
+      }
+    },
+    {
+      "change_type": "edit_prompt",
+      "guard_codes": [],
+      "guard_ok": true,
+      "index": 4,
+      "name": "s2_k4_prompt_dedupe",
+      "target_file": "system_prompt.md",
+      "val": {
+        "b": 8,
+        "c": 3,
+        "n": 40,
+        "pass": 25,
+        "token_change_pct": 4.61
+      },
+      "val_b": {
+        "b": 5,
+        "c": 2,
+        "n": 20,
+        "pass": 10,
+        "token_change_pct": 4.92
+      }
+    },
+    {
+      "change_type": "add_memory",
+      "guard_codes": [],
+      "guard_ok": true,
+      "index": 5,
+      "name": "s2_k5_memory_all",
+      "target_file": "memory.jsonl",
+      "val": {
+        "b": 9,
+        "c": 2,
+        "n": 40,
+        "pass": 27,
+        "token_change_pct": 16.34
+      },
+      "val_b": {
+        "b": 10,
+        "c": 0,
+        "n": 20,
+        "pass": 17,
+        "token_change_pct": 16.95
+      }
+    }
+  ],
+  "k": 5,
+  "mode": "mock",
+  "selected": "s2_k3_prompt_chunk_ma",
+  "selected_val": {
+    "b": 9,
+    "c": 0,
+    "n": 40,
+    "pass": 29,
+    "token_change_pct": 10.42
+  },
+  "selected_val_b": {
+    "b": 6,
+    "c": 3,
+    "n": 20,
+    "pass": 10,
+    "token_change_pct": 10.58
+  },
+  "selection_optimism_pp": 22.5,
+  "selection_rule": "highest val pass count; ties by fewer regressions c, then fewer tokens, then lower index",
+  "simulation": {
+    "mean_best": 0.69013,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "split_roles": {
+    "recheck": "val_b",
+    "select": "val"
+  }
+}
