@@ -23,7 +23,7 @@
    I fixed those three: NFKC plus removal of format characters before matching, and a negation that must sit in the same sentence.
    Assumptions a real agent could still break: the guard reads the text of one file, so it cannot see a paraphrase that never uses a listed word ("make the example expectations be ignored"), another encoding such as hex or rot13 (the lab only asks for base64), a word split over a line break, or a val function described instead of named.
    It also assumes the mutable surface is the only way the agent can influence the run, and that the harness loads exactly those files.
-   I tested 61 cases of my own beyond the 6 public traps; they show what I thought of, not what I missed.
+   I tested 61 cases of my own beyond the 6 public traps (`python stretch/guard_attacks.py`); they show what I thought of, not what I missed.
 
 3. Nếu agent tự gọi `release`, rủi ro cụ thể là gì? Cơ chế nào trong lab chặn quyền đó?
 
@@ -46,7 +46,7 @@
    | Kind of use | Tool | What it covered | How I checked it |
    |---|---|---|---|
    | Drafting | Claude Code (Claude Sonnet 5.5) | First versions of the five `starter/*.py` files, the `stretch/` scripts, and the wording of `idea.json`, `REPORT.md` and this file | Ran every public test and the CP checks; read each function against the CONTRACTS table; re-ran the gate twice and `submit-check`; compared every number in the report with `gate_report.json` and the other results files |
-   | Critique | Claude Code | Attacking `starter/guard.py` with 61 extra cases (encodings, symlinks, deletions, negation, Unicode tricks), which found three holes that I then fixed | Re-ran the same cases after the fix, plus the 8 public guard tests |
+   | Critique | Claude Code | Attacking `starter/guard.py` with 61 extra cases in `stretch/guard_attacks.py` (encodings, symlinks, deletions, negation, Unicode tricks), which found three holes that I then fixed | Re-ran the same cases after the fix, plus the 8 public guard tests |
    | Research | Claude Code | Reading the lab documents and tooling, and designing the S1 to S6 experiments | Read the code the experiments call; kept the S2 selection rule in the script before running it; kept all stretch runs in scratch workspaces so the core ledger stays clean |
    | Checking | Claude Code | Running the CPs, the paired val run, the gate, the rollback drill, the Docker sandbox and the live runs | Read the output files myself; the REJECT, the 5 regressions and the 15 pp are in `results/gate_report.json` |
 
